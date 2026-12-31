@@ -27,7 +27,8 @@ main{max-width:1100px;margin:auto;padding:0 22px 40px}.welcome{margin:12px 0 20p
 .app-icon .letter{color:#1a56b0;font-weight:800;font-size:26px}.edit{position:absolute;right:36px;top:9px;border:0;background:transparent;color:#8ea3bf;font-size:17px;padding:5px}
 .add{font:inherit;text-align:left;border-style:dashed;background:transparent}.add .app-icon{background:#24354b;color:var(--blue);font-size:30px;box-shadow:none}
 .app-name,.app-desc{max-width:100%;overflow-wrap:anywhere}
-form label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}form input{width:100%;background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}form .row{display:flex;gap:6px;margin-top:14px}.primary{background:#2d5da1!important;border-color:#5379a9!important}.danger{color:#ff9d9d!important;margin-left:auto!important}#formError{color:#ffb4a8}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;max-height:236px;overflow:auto;margin:10px 0 4px;padding:2px}.pick{font:inherit;font-size:11px;color:var(--text);background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.pick .app-icon{width:40px;height:40px;border-radius:11px}.pick .app-icon img{width:28px;height:28px}.pick[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px #8ab4f855;background:#243b59}
+form select{font:inherit;width:100%;background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}form label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}form input{width:100%;background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}form .row{display:flex;gap:6px;margin-top:14px}.primary{background:#2d5da1!important;border-color:#5379a9!important}.danger{color:#ff9d9d!important;margin-left:auto!important}#formError{color:#ffb4a8}
 .empty{color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:15px;text-align:center}
 footer{max-width:1100px;margin:auto;padding:0 22px 30px;color:#71839a;font-size:11px}
 .modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:5}.modal.show{display:flex}.sheet{width:min(100%,540px);max-height:85vh;overflow:auto;background:#142033;border:1px solid var(--line);border-radius:22px;padding:20px}.sheet h2{margin:0 0 8px}.sheet p{color:var(--muted);font-size:13px;line-height:1.5}.sheet button{margin:5px 5px 0 0}.close{float:right}
@@ -44,12 +45,14 @@ footer{max-width:1100px;margin:auto;padding:0 22px 30px;color:#71839a;font-size:
  <nav class="filters" id="filters" aria-label="Categories"></nav>
  <section id="favoritesSection"><div class="section-head"><h2>★ Favorites</h2><span id="favCount"></span></div><div class="grid" id="favorites"></div></section>
  <section id="mineSection"><div class="section-head"><h2>My shortcuts</h2><span id="mineCount"></span></div><div class="grid" id="mine"></div></section>
- <section><div class="section-head"><h2 id="catalogTitle">All Google apps</h2><span id="appCount"></span></div><div class="grid" id="catalog"></div></section>
+ <section><div class="section-head"><h2 id="catalogTitle">All apps</h2><span id="appCount"></span></div><div class="grid" id="catalog"></div></section>
 </main>
 <footer>Google Hub is an independent shortcut dashboard, not an official Google product. Your favorites stay on this device.</footer>
 <div class="modal" id="editor" role="dialog" aria-labelledby="editorTitle"><form class="sheet" id="form" novalidate><h2 id="editorTitle">Add a shortcut</h2>
+<div id="picker"><p>Choose a Google app, or type any website below.</p><div class="picks" id="picks"></div></div>
 <label for="fName">Name</label><input id="fName" maxlength="60" autocomplete="off">
 <label for="fUrl">Web address</label><input id="fUrl" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="example.com">
+<label for="fSection">Section</label><select id="fSection"></select>
 <p id="formError" role="alert"></p>
 <div class="row"><button class="settings primary" type="submit">Save</button><button class="settings" type="button" id="cancelBtn">Cancel</button><button class="settings danger" type="button" id="deleteBtn">Delete</button></div></form></div>
 <div class="modal" id="modal"><div class="sheet"><button class="settings close" id="closeBtn">Close</button><h2>Google Hub settings</h2><p><b>Add Google Hub to your iPad Home Screen:</b><br>1. Open this app's web address in Safari.<br>2. Tap the Share button.<br>3. Choose <b>Add to Home Screen</b>.<br>4. Tap Add. It will appear beside your other apps.</p><p>For the installable Home Screen experience, host this folder on an HTTPS website. The included files are ready for GitHub Pages or another static host.</p><p>Tip: Tap the ☆ on any app to add or remove it from Favorites. Tap ✎ on one of your own shortcuts to change or delete it. Your shortcuts are kept only on this device: removing Google Hub from it removes them too.</p></div></div>
@@ -93,6 +96,44 @@ const apps=[
 ["Google Password Manager","Saved passwords","passwords","https://passwords.google.com/","Google"],
 ["Google Account","Account settings","account","https://myaccount.google.com/","Google"]
 ];
+// Offered when adding: same order as above.
+const more=[
+["AdSense","Earn from your site","adsense","https://adsense.google.com/","Business"],
+["Blogger","Write a blog","blogger","https://www.blogger.com/","Productivity"],
+["Chrome Remote Desktop","Use your PC from here","remote","https://remotedesktop.google.com/","Productivity"],
+["Chrome Web Store","Browser add-ons","chromestore","https://chromewebstore.google.com/","Google"],
+["Find Hub","Find a lost device","find","https://www.google.com/android/find/","Google"],
+["Firebase","App platform","firebase","https://console.firebase.google.com/","Developer"],
+["Google AI Studio","Try Gemini models","aistudio","https://aistudio.google.com/","AI & Research"],
+["Google Alerts","News by email","alerts","https://www.google.com/alerts","Explore"],
+["Google Books","Search in books","search","https://books.google.com/","Explore"],
+["Google Classroom","Classes & homework","classroom","https://classroom.google.com/","Productivity"],
+["Google Colab","Python notebooks","search","https://colab.research.google.com/","Developer"],
+["Google Finance","Stocks & markets","finance","https://www.google.com/finance/","Business"],
+["Google Fonts","Free fonts","fonts","https://fonts.google.com/","Developer"],
+["Google for Developers","Guides & tools","developers","https://developers.google.com/","Developer"],
+["Google Groups","Group discussions","groups","https://groups.google.com/","Communication"],
+["Google Home","Smart home","home","https://home.google.com/","Google"],
+["Google Hotels","Find hotels","hotels","https://www.google.com/travel/hotels","Travel"],
+["Google Images","Picture search","search","https://images.google.com/","Google"],
+["Google Labs","AI experiments","labs","https://labs.google/","AI & Research"],
+["Google Messages","Texts from your phone","messages","https://messages.google.com/web/","Communication"],
+["Google One","Storage plan","one","https://one.google.com/","Google"],
+["Google Patents","Search patents","patents","https://patents.google.com/","AI & Research"],
+["Google Play","Apps & games","play","https://play.google.com/store/","Media"],
+["Google Store","Google devices","store","https://store.google.com/","Shopping"],
+["Google Takeout","Download your data","search","https://takeout.google.com/","Google"],
+["Google Vids","Make videos","vids","https://vids.google.com/","Productivity"],
+["Google Wallet","Cards & passes","wallet","https://wallet.google.com/","Google"],
+["Data Studio","Reports","looker","https://datastudio.google.com/","Business"],
+["Merchant Center","Sell on Google","merchant","https://merchants.google.com/","Business"],
+["My Activity","Your Google history","search","https://myactivity.google.com/","Google"],
+["Search Console","Your site in Search","searchconsole","https://search.google.com/search-console","Business"],
+["Tag Manager","Site tags","search","https://tagmanager.google.com/","Business"],
+["YouTube Kids","Videos for children","youtube-kids","https://www.youtubekids.com/","Media"],
+["YouTube Studio","Manage your channel","youtube-studio","https://studio.youtube.com/","Media"],
+["YouTube TV","Live TV","youtube-tv","https://tv.youtube.com/","Media"]
+];
 const categories=["All","Favorites",...new Set(apps.map(a=>a[4]))];
 let category="All", query="";
 const favorites=new Set(JSON.parse(localStorage.getItem("gh-favorites")||'["Gmail","Google Calendar","Google Drive","Google Keep","Gemini"]'));
@@ -101,7 +142,8 @@ function save(){localStorage.setItem("gh-favorites",JSON.stringify([...favorites
 let mine=[];try{mine=JSON.parse(localStorage.getItem("gh-mine")||"[]")}catch{}
 const SHORTCUT="My shortcuts";
 // Same order as the list above, and then the id that only your own have.
-const own=()=>mine.map(m=>[m.name,where(m.url),"",m.url,SHORTCUT,m.id]);
+const sections=[SHORTCUT,...categories.slice(2)];
+const own=()=>mine.map(m=>[m.name,m.desc||where(m.url),m.icon||"",m.url,sections.includes(m.section)?m.section:SHORTCUT,m.id]);
 const key=a=>a[5]||a[0];
 function where(url){const u=new URL(url);return /^https?:$/.test(u.protocol)?u.hostname.replace(/^www\./,""):u.protocol+"//";}
 /** The address to open, or null when it is not one. */
@@ -113,7 +155,7 @@ function make(tag,cls,text){const e=document.createElement(tag);if(cls)e.classNa
 function outside(url){const h=new URL(url).hostname;return h.includes(".")&&!/^[\d.]+$|\.(local|lan|home|internal|arpa)$/.test(h);}
 function picture(a){const box=make("div","app-icon"),img=make("img");img.alt="";img.width=img.height=40;
  const letter=()=>box.replaceChildren(make("span","letter",[...a[0]][0].toUpperCase()));
- if(!a[5])img.src="icons/"+a[2]+".png";
+ if(a[2])img.src="icons/"+a[2]+".png";
  // The icon comes from Google, which is told the site's name; never for a computer at home.
  else if(/^https?:/.test(a[3])&&outside(a[3])){img.onerror=letter;img.onload=()=>{if(img.naturalWidth<=16)letter();};img.src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url="+encodeURIComponent(new URL(a[3]).origin);}
  else{letter();return box;}
@@ -127,32 +169,47 @@ function card(a){const el=make("a","app"),k=key(a),on=favorites.has(k);el.href=a
  el.append(picture(a),make("div","app-name",a[0]),make("div","app-desc",a[1]),star);
  if(a[5]){const b=make("button","edit","✎");b.setAttribute("aria-label","Change "+a[0]);act(b,()=>edit(a[5]));el.append(b);}
  return el;}
-const byId=id=>document.getElementById(id);let editing=null;
-function edit(id){editing=id;const m=mine.find(x=>x.id===id);byId("editorTitle").textContent=m?"Change this shortcut":"Add a shortcut";byId("fName").value=m?m.name:"";byId("fUrl").value=m?m.url:"";byId("formError").textContent="";byId("deleteBtn").style.display=m?"":"none";byId("editor").classList.add("show");byId("fName").focus();}
+const byId=id=>document.getElementById(id);let editing=null,picked=null;
+sections.forEach(n=>byId("fSection").append(new Option(n,n)));
+/** [section] is where the person pressed Add, or nothing for the general one. */
+function edit(id,section){editing=id;const m=mine.find(x=>x.id===id);picked=m&&m.icon?m:null;
+ byId("editorTitle").textContent=m?"Change this shortcut":section?"Add to "+section:"Add a shortcut";
+ byId("fName").value=m?m.name:"";byId("fUrl").value=m?m.url:"";byId("fSection").value=m&&sections.includes(m.section)?m.section:section||SHORTCUT;
+ byId("formError").textContent="";byId("deleteBtn").style.display=m?"":"none";byId("picker").style.display=m?"none":"";
+ if(!m){const left=more.filter(a=>!mine.some(x=>x.url===a[3]));
+  // Those that belong in this section come first.
+  const list=[...left.filter(a=>a[4]===section),...left.filter(a=>a[4]!==section)];
+  byId("picks").replaceChildren(...list.map(a=>{const b=make("button","pick");b.type="button";b.setAttribute("aria-pressed","false");b.append(picture(a),make("span","",a[0]));
+   b.onclick=()=>{picked={url:a[3],icon:a[2],desc:a[1]};byId("fName").value=a[0];byId("fUrl").value=a[3];if(!section)byId("fSection").value=a[4];byId("formError").textContent="";
+    for(const o of byId("picks").children)o.setAttribute("aria-pressed",o===b);};return b;}));byId("picks").scrollTop=0;}
+ byId("editor").classList.add("show");}
 const shut=()=>byId("editor").classList.remove("show");
 function keep(next){try{localStorage.setItem("gh-mine",JSON.stringify(next));}catch{byId("formError").textContent="This device could not save it.";return false;}mine=next;shut();render();return true;}
 byId("form").addEventListener("submit",e=>{e.preventDefault();const url=address(byId("fUrl").value);if(!url){byId("formError").textContent="That is not a web address. Try something like example.com.";return;}
- const name=byId("fName").value.trim()||where(url);
- keep(editing?mine.map(m=>m.id===editing?{...m,name,url}:m):[...mine,{id:"mine-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),name,url}]);});
+ const name=byId("fName").value.trim()||where(url),section=byId("fSection").value;
+ // Another address is another site: its picture and description go.
+ const look=picked&&picked.url===url?{icon:picked.icon,desc:picked.desc}:{};
+ keep(editing?mine.map(m=>m.id===editing?{id:m.id,name,url,section,...look}:m):[...mine,{id:"mine-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),name,url,section,...look}]);});
 byId("cancelBtn").onclick=shut;byId("editor").onclick=e=>{if(e.target.id==="editor")shut();};
 byId("deleteBtn").onclick=()=>{const m=mine.find(x=>x.id===editing);if(m&&confirm("Delete “"+m.name+"”?")&&keep(mine.filter(x=>x!==m))){favorites.delete(m.id);save();render();}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")shut();});
 function render(){filters.innerHTML="";categories.forEach(c=>{const b=document.createElement("button");b.className="chip "+(category===c?"active":"");b.textContent=c;b.onclick=()=>{category=c;render();};filters.append(b);});
 const q=query.toLowerCase();const hit=a=>!q||a.slice(0,5).join(" ").toLowerCase().includes(q);
-const mineNow=own().filter(hit),both=[...apps,...own()];
-const matches=(category==="Favorites"?both:apps).filter(a=>hit(a)&&(category==="All"||category==="Favorites"&&favorites.has(key(a))||a[4]===category));
+const mineNow=own().filter(a=>a[4]===SHORTCUT&&hit(a)),both=[...apps,...own()];
+const matches=both.filter(a=>hit(a)&&(category==="All"&&a[4]!==SHORTCUT||category==="Favorites"&&favorites.has(key(a))||a[4]===category));
 const fav=both.filter(a=>favorites.has(key(a))&&hit(a));
-const add=make("button","app add");add.append(make("div","app-icon","+"),make("div","app-name","Add shortcut"),make("div","app-desc","Any website"));add.onclick=()=>edit(null);
+const adder=(name,section)=>{const b=make("button","app add");b.append(make("div","app-icon","+"),make("div","app-name",name),make("div","app-desc","Google app or website"));b.onclick=()=>edit(null,section);return b;};
 byId("mineSection").style.display=category==="All"?"block":"none";
 byId("mineCount").textContent=mineNow.length+(mineNow.length===1?" shortcut":" shortcuts");
-byId("mine").replaceChildren(...mineNow.map(card),add);
+byId("mine").replaceChildren(...mineNow.map(card),adder("Add shortcut"));
 document.getElementById("favoritesSection").style.display=category==="Favorites"?"none":"block";
 document.getElementById("favCount").textContent=fav.length+" pinned";
 document.getElementById("favorites").replaceChildren(...fav.map(card));
-document.getElementById("catalogTitle").textContent=category==="Favorites"?"Your favorites":category==="All"?"All Google apps":category;
+document.getElementById("catalogTitle").textContent=category==="Favorites"?"Your favorites":category==="All"?"All apps":category;
 document.getElementById("appCount").textContent=matches.length+" apps";
 document.getElementById("catalog").replaceChildren(...matches.map(card));
-if(!matches.length)document.getElementById("catalog").innerHTML='<div class="empty">No Google apps found. Try another search.</div>';
+if(!matches.length)document.getElementById("catalog").innerHTML='<div class="empty">No apps found here. Try another search.</div>';
+if(sections.includes(category))byId("catalog").append(adder("Add to "+category,category));
 }
 document.getElementById("search").addEventListener("input",e=>{query=e.target.value;render();});
 document.getElementById("settingsBtn").onclick=()=>document.getElementById("modal").classList.add("show");
