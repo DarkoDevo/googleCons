@@ -23,7 +23,7 @@ main{max-width:1100px;margin:auto;padding:0 22px 40px}.welcome{margin:12px 0 20p
 .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 12px}.section-head h2{font-size:17px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px}
 .app{position:relative;min-height:116px;text-decoration:none;color:var(--text);background:linear-gradient(145deg,#172438,#111b2a);border:1px solid var(--line);border-radius:17px;padding:15px 13px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:transform .15s,border-color .15s}
-.app:active{transform:scale(.98)}.app:hover{border-color:#58769c}.app-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#24354b}.app-name{font-size:14px;font-weight:650}.app-desc{font-size:11px;color:var(--muted);margin-top:-6px}.star{position:absolute;right:10px;top:9px;border:0;background:transparent;color:#70839c;font-size:20px;padding:3px}.star.on{color:var(--gold)}
+.app:active{transform:scale(.98)}.app:hover{border-color:#58769c}.app-icon{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:#fff;box-shadow:0 3px 10px #0005}.app-icon img{width:40px;height:40px;object-fit:contain}.app-name{font-size:14px;font-weight:650}.app-desc{font-size:11px;color:var(--muted);margin-top:-6px}.star{position:absolute;right:10px;top:9px;border:0;background:transparent;color:#70839c;font-size:20px;padding:3px}.star.on{color:var(--gold)}
 .empty{color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:15px;text-align:center}
 footer{max-width:1100px;margin:auto;padding:0 22px 30px;color:#71839a;font-size:11px}
 .modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:5}.modal.show{display:flex}.sheet{width:min(100%,540px);max-height:85vh;overflow:auto;background:#142033;border:1px solid var(--line);border-radius:22px;padding:20px}.sheet h2{margin:0 0 8px}.sheet p{color:var(--muted);font-size:13px;line-height:1.5}.sheet button{margin:5px 5px 0 0}.close{float:right}
@@ -45,50 +45,50 @@ footer{max-width:1100px;margin:auto;padding:0 22px 30px;color:#71839a;font-size:
 <div class="modal" id="modal"><div class="sheet"><button class="settings close" id="closeBtn">Close</button><h2>Google Hub settings</h2><p><b>Add Google Hub to your iPad Home Screen:</b><br>1. Open this app's web address in Safari.<br>2. Tap the Share button.<br>3. Choose <b>Add to Home Screen</b>.<br>4. Tap Add. It will appear beside your other apps.</p><p>For the installable Home Screen experience, host this folder on an HTTPS website. The included files are ready for GitHub Pages or another static host.</p><p>Tip: Tap the ☆ on any app to add or remove it from Favorites.</p></div></div>
 <script>
 const apps=[
-["Gmail","Email","✉","https://mail.google.com/","Communication"],
-["Google Calendar","Schedule","▦","https://calendar.google.com/","Productivity"],
-["Google Drive","Cloud files","▲","https://drive.google.com/","Productivity"],
-["Google Docs","Documents","▤","https://docs.google.com/document/","Productivity"],
-["Google Sheets","Spreadsheets","▦","https://sheets.google.com/","Productivity"],
-["Google Slides","Presentations","▧","https://slides.google.com/","Productivity"],
-["Google Keep","Notes & lists","▣","https://keep.google.com/","Productivity"],
-["Google Tasks","To-do lists","✓","https://tasks.google.com/","Productivity"],
-["Google Meet","Video meetings","◉","https://meet.google.com/","Communication"],
-["Google Chat","Team messaging","▰","https://chat.google.com/","Communication"],
-["Google Contacts","People","♙","https://contacts.google.com/","Communication"],
-["Google Voice","Calls & messages","☎","https://voice.google.com/","Communication"],
-["Google Photos","Photo library","▧","https://photos.google.com/","Media"],
-["YouTube","Videos","▶","https://www.youtube.com/","Media"],
-["YouTube Music","Music","♫","https://music.youtube.com/","Media"],
-["Google Maps","Maps & navigation","⌖","https://maps.google.com/","Travel"],
-["Google Earth","Explore the world","🌎","https://earth.google.com/","Travel"],
-["Google Translate","Translate","文","https://translate.google.com/","Travel"],
-["Google Flights","Find flights","✈","https://www.google.com/travel/flights","Travel"],
-["Google Search","Search the web","⌕","https://www.google.com/","Google"],
-["Gemini","AI assistant","✦","https://gemini.google.com/","AI & Research"],
-["NotebookLM","AI research notebook","▥","https://notebooklm.google.com/","AI & Research"],
-["Google Scholar","Research papers","⌕","https://scholar.google.com/","AI & Research"],
-["Google Forms","Forms & surveys","☷","https://forms.google.com/","Productivity"],
-["Google Sites","Websites","▣","https://sites.google.com/","Productivity"],
-["Google Analytics","Site analytics","▥","https://analytics.google.com/","Business"],
-["Google Ads","Advertising","◈","https://ads.google.com/","Business"],
-["Google Business Profile","Business listing","⌂","https://business.google.com/","Business"],
-["Google Admin","Workspace admin","⚙","https://admin.google.com/","Business"],
-["Google Cloud","Cloud platform","☁","https://console.cloud.google.com/","Developer"],
-["Google Play Books","E-books","▤","https://play.google.com/books/","Media"],
-["Google News","News","▤","https://news.google.com/","Media"],
-["Google Shopping","Shop products","◇","https://shopping.google.com/","Shopping"],
-["Google Arts & Culture","Art & museums","✧","https://artsandculture.google.com/","Explore"],
-["Google Trends","Search trends","⌁","https://trends.google.com/","Explore"],
-["Google Password Manager","Saved passwords","🔑","https://passwords.google.com/","Google"],
-["Google Account","Account settings","◉","https://myaccount.google.com/","Google"]
+["Gmail","Email","gmail","https://mail.google.com/","Communication"],
+["Google Calendar","Schedule","calendar","https://calendar.google.com/","Productivity"],
+["Google Drive","Cloud files","drive","https://drive.google.com/","Productivity"],
+["Google Docs","Documents","docs","https://docs.google.com/document/","Productivity"],
+["Google Sheets","Spreadsheets","sheets","https://sheets.google.com/","Productivity"],
+["Google Slides","Presentations","slides","https://slides.google.com/","Productivity"],
+["Google Keep","Notes & lists","keep","https://keep.google.com/","Productivity"],
+["Google Tasks","To-do lists","tasks","https://tasks.google.com/","Productivity"],
+["Google Meet","Video meetings","meet","https://meet.google.com/","Communication"],
+["Google Chat","Team messaging","chat","https://chat.google.com/","Communication"],
+["Google Contacts","People","contacts","https://contacts.google.com/","Communication"],
+["Google Voice","Calls & messages","voice","https://voice.google.com/","Communication"],
+["Google Photos","Photo library","photos","https://photos.google.com/","Media"],
+["YouTube","Videos","youtube","https://www.youtube.com/","Media"],
+["YouTube Music","Music","youtube-music","https://music.youtube.com/","Media"],
+["Google Maps","Maps & navigation","maps","https://maps.google.com/","Travel"],
+["Google Earth","Explore the world","earth","https://earth.google.com/","Travel"],
+["Google Translate","Translate","translate","https://translate.google.com/","Travel"],
+["Google Flights","Find flights","flights","https://www.google.com/travel/flights","Travel"],
+["Google Search","Search the web","search","https://www.google.com/","Google"],
+["Gemini","AI assistant","gemini","https://gemini.google.com/","AI & Research"],
+["NotebookLM","AI research notebook","notebooklm","https://notebooklm.google.com/","AI & Research"],
+["Google Scholar","Research papers","scholar","https://scholar.google.com/","AI & Research"],
+["Google Forms","Forms & surveys","forms","https://forms.google.com/","Productivity"],
+["Google Sites","Websites","sites","https://sites.google.com/","Productivity"],
+["Google Analytics","Site analytics","analytics","https://analytics.google.com/","Business"],
+["Google Ads","Advertising","ads","https://ads.google.com/","Business"],
+["Google Business Profile","Business listing","business","https://business.google.com/","Business"],
+["Google Admin","Workspace admin","admin","https://admin.google.com/","Business"],
+["Google Cloud","Cloud platform","cloud","https://console.cloud.google.com/","Developer"],
+["Google Play Books","E-books","books","https://play.google.com/books/","Media"],
+["Google News","News","news","https://news.google.com/","Media"],
+["Google Shopping","Shop products","shopping","https://shopping.google.com/","Shopping"],
+["Google Arts & Culture","Art & museums","arts","https://artsandculture.google.com/","Explore"],
+["Google Trends","Search trends","trends","https://trends.google.com/","Explore"],
+["Google Password Manager","Saved passwords","passwords","https://passwords.google.com/","Google"],
+["Google Account","Account settings","account","https://myaccount.google.com/","Google"]
 ];
 const categories=["All","Favorites",...new Set(apps.map(a=>a[4]))];
 let category="All", query="";
 const favorites=new Set(JSON.parse(localStorage.getItem("gh-favorites")||'["Gmail","Google Calendar","Google Drive","Google Keep","Gemini"]'));
 const filters=document.getElementById("filters");
 function save(){localStorage.setItem("gh-favorites",JSON.stringify([...favorites]));}
-function card(a){const [name,desc,icon,url,cat]=a;const el=document.createElement("a");el.className="app";el.href=url;el.target="_blank";el.rel="noopener";el.innerHTML=`<div class="app-icon">${icon}</div><div class="app-name">${name}</div><div class="app-desc">${desc}</div><button class="star ${favorites.has(name)?"on":""}" aria-label="Toggle ${name} favorite">${favorites.has(name)?"★":"☆"}</button>`;el.querySelector("button").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();favorites.has(name)?favorites.delete(name):favorites.add(name);save();render();});return el;}
+function card(a){const [name,desc,icon,url,cat]=a;const el=document.createElement("a");el.className="app";el.href=url;el.target="_blank";el.rel="noopener";el.innerHTML=`<div class="app-icon"><img src="icons/${icon}.png" alt="" width="40" height="40"></div><div class="app-name">${name}</div><div class="app-desc">${desc}</div><button class="star ${favorites.has(name)?"on":""}" aria-label="Toggle ${name} favorite">${favorites.has(name)?"★":"☆"}</button>`;el.querySelector("button").addEventListener("click",e=>{e.preventDefault();e.stopPropagation();favorites.has(name)?favorites.delete(name):favorites.add(name);save();render();});return el;}
 function render(){filters.innerHTML="";categories.forEach(c=>{const b=document.createElement("button");b.className="chip "+(category===c?"active":"");b.textContent=c;b.onclick=()=>{category=c;render();};filters.append(b);});
 const q=query.toLowerCase();const matches=apps.filter(a=>(!q||a.join(" ").toLowerCase().includes(q))&&(category==="All"||category==="Favorites"&&favorites.has(a[0])||a[4]===category));
 const fav=apps.filter(a=>favorites.has(a[0])&&(!q||a.join(" ").toLowerCase().includes(q)));
