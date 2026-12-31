@@ -1,5 +1,5 @@
 // The newest version when online, the saved one when not.
-const CACHE='google-hub-v3';
+const CACHE='google-hub-v4';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',
   ...'gmail calendar drive docs sheets slides keep tasks meet chat contacts voice photos youtube youtube-music maps earth translate flights search gemini notebooklm scholar forms sites analytics ads business admin cloud books news shopping arts trends passwords account'.split(' ').map(k=>'./icons/'+k+'.png')];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
