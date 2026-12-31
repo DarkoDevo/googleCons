@@ -28,7 +28,7 @@ main{max-width:1100px;margin:auto;padding:0 22px 40px}.welcome{margin:12px 0 20p
 .add{font:inherit;text-align:left;border-style:dashed;background:transparent}.add .app-icon{background:#24354b;color:var(--blue);font-size:30px;box-shadow:none}
 .app-name,.app-desc{max-width:100%;overflow-wrap:anywhere}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px;max-height:236px;overflow:auto;margin:10px 0 4px;padding:2px}.pick{font:inherit;font-size:11px;color:var(--text);background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:9px 5px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.pick .app-icon{width:40px;height:40px;border-radius:11px}.pick .app-icon img{width:28px;height:28px}.pick[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 2px #8ab4f855;background:#243b59}
-form select{font:inherit;width:100%;background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}form label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}form input{width:100%;background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}form .row{display:flex;gap:6px;margin-top:14px}.primary{background:#2d5da1!important;border-color:#5379a9!important}.danger{color:#ff9d9d!important;margin-left:auto!important}#formError{color:#ffb4a8}
+form select{font:inherit;width:100%;background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}form label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}form input{width:100%;background:#111d2d;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text)}form .row{display:flex;gap:6px;margin-top:14px}.row.wrap{display:flex;gap:6px;flex-wrap:wrap}#sync{border-top:1px solid var(--line);margin-top:16px}#sync h3{font-size:16px;margin:16px 0 4px}#sync button:disabled{opacity:.5}.primary{background:#2d5da1!important;border-color:#5379a9!important}.danger{color:#ff9d9d!important;margin-left:auto!important}#formError{color:#ffb4a8}
 .empty{color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:15px;text-align:center}
 footer{max-width:1100px;margin:auto;padding:0 22px 30px;color:#71839a;font-size:11px}
 .modal{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:5}.modal.show{display:flex}.sheet{width:min(100%,540px);max-height:85vh;overflow:auto;background:#142033;border:1px solid var(--line);border-radius:22px;padding:20px}.sheet h2{margin:0 0 8px}.sheet p{color:var(--muted);font-size:13px;line-height:1.5}.sheet button{margin:5px 5px 0 0}.close{float:right}
@@ -47,7 +47,7 @@ footer{max-width:1100px;margin:auto;padding:0 22px 30px;color:#71839a;font-size:
  <section id="mineSection"><div class="section-head"><h2>My shortcuts</h2><span id="mineCount"></span></div><div class="grid" id="mine"></div></section>
  <section><div class="section-head"><h2 id="catalogTitle">All apps</h2><span id="appCount"></span></div><div class="grid" id="catalog"></div></section>
 </main>
-<footer>Google Hub is an independent shortcut dashboard, not an official Google product. Your favorites stay on this device.</footer>
+<footer>Google Hub is an independent shortcut dashboard, not an official Google product. Your shortcuts and favorites stay on this device unless you sign in under ⚙.</footer>
 <div class="modal" id="editor" role="dialog" aria-labelledby="editorTitle"><form class="sheet" id="form" novalidate><h2 id="editorTitle">Add a shortcut</h2>
 <div id="picker"><p>Choose a Google app, or type any website below.</p><div class="picks" id="picks"></div></div>
 <label for="fName">Name</label><input id="fName" maxlength="60" autocomplete="off">
@@ -55,7 +55,14 @@ footer{max-width:1100px;margin:auto;padding:0 22px 30px;color:#71839a;font-size:
 <label for="fSection">Section</label><select id="fSection"></select>
 <p id="formError" role="alert"></p>
 <div class="row"><button class="settings primary" type="submit">Save</button><button class="settings" type="button" id="cancelBtn">Cancel</button><button class="settings danger" type="button" id="deleteBtn">Delete</button></div></form></div>
-<div class="modal" id="modal"><div class="sheet"><button class="settings close" id="closeBtn">Close</button><h2>Google Hub settings</h2><p><b>Add Google Hub to your iPad Home Screen:</b><br>1. Open this app's web address in Safari.<br>2. Tap the Share button.<br>3. Choose <b>Add to Home Screen</b>.<br>4. Tap Add. It will appear beside your other apps.</p><p>For the installable Home Screen experience, host this folder on an HTTPS website. The included files are ready for GitHub Pages or another static host.</p><p>Tip: Tap the ☆ on any app to add or remove it from Favorites. Tap ✎ on one of your own shortcuts to change or delete it. Your shortcuts are kept only on this device: removing Google Hub from it removes them too.</p></div></div>
+<div class="modal" id="modal"><div class="sheet"><button class="settings close" id="closeBtn">Close</button><h2>Google Hub settings</h2><p><b>Add Google Hub to your iPad Home Screen:</b><br>1. Open this app's web address in Safari.<br>2. Tap the Share button.<br>3. Choose <b>Add to Home Screen</b>.<br>4. Tap Add. It will appear beside your other apps.</p><p>For the installable Home Screen experience, host this folder on an HTTPS website. The included files are ready for GitHub Pages or another static host.</p><p>Tip: Tap the ☆ on any app to add or remove it from Favorites. Tap ✎ on one of your own shortcuts to change or delete it.</p>
+<div id="sync"><h3>The same on all your devices</h3>
+<form id="syncOut" novalidate><p>Without signing in, your shortcuts and favorites stay on this device only, and removing Google Hub removes them. Sign in to keep a copy in your Supabase project and have them on every device.</p>
+<label for="syncEmail" id="syncEmailLabel">Email</label><input id="syncEmail" type="email" autocomplete="username" autocapitalize="off" spellcheck="false">
+<label for="syncPassword">Password</label><input id="syncPassword" type="password" autocomplete="current-password">
+<div class="row wrap"><button class="settings primary" type="submit" id="syncGo">Sign in</button><button class="settings" type="button" id="syncNew">Create account</button><button class="settings" type="button" id="syncForgot">Forgot password</button></div></form>
+<div id="syncIn" style="display:none"><p>Signed in as <b id="syncWho"></b></p><div class="row wrap"><button class="settings primary" type="button" id="syncNow">Sync now</button><button class="settings" type="button" id="syncLeave">Sign out</button></div></div>
+<p id="syncSays" role="status"></p></div></div></div>
 <script>
 const apps=[
 ["Gmail","Email","gmail","https://mail.google.com/","Communication"],
@@ -136,14 +143,32 @@ const more=[
 ];
 const categories=["All","Favorites",...new Set(apps.map(a=>a[4]))];
 let category="All", query="";
-const favorites=new Set(JSON.parse(localStorage.getItem("gh-favorites")||'["Gmail","Google Calendar","Google Drive","Google Keep","Gemini"]'));
+const STARS=["Gmail","Google Calendar","Google Drive","Google Keep","Gemini"];
+/* What is on this device: items by key, "s:<id>" for a shortcut and "f:<app>" for
+   a star, each with its value (null: deleted) and when it changed; whose account
+   it belongs to; and which are still to be sent there. */
+let store=(()=>{const old=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}};
+ const s=old("gh-items");if(s&&s.items&&Array.isArray(s.dirty))return s;
+ // From before there was syncing. With the oldest time, so that it never wins
+ // over something newer; and only stars that differ from the usual ones.
+ const items={},f=old("gh-favorites");
+ for(const {id,...v} of old("gh-mine")||[])items["s:"+id]={v,t:1};
+ if(f)for(const k of new Set([...STARS,...f]))if(f.includes(k)!==STARS.includes(k))items["f:"+k]={v:f.includes(k),t:1};
+ return{owner:null,items,dirty:Object.keys(items)};})();
+/** False when the device could not save it: then nothing has changed. */
+function commit(next){try{localStorage.setItem("gh-items",JSON.stringify(next));}catch{return false;}store=next;render();return true;}
+/** Another tab may have saved since: go on from what is really there. */
+function reload(){try{const s=JSON.parse(localStorage.getItem("gh-items"));if(s&&s.items&&Array.isArray(s.dirty))store=s;}catch{}}
+addEventListener("storage",e=>{if(e.key==="gh-items"){reload();render();}});
+function put(changes){reload();const items={...store.items};for(const k in changes)items[k]={v:changes[k],t:Math.max(Date.now(),(items[k]?.t||0)+1)};
+ if(!commit({...store,items,dirty:[...new Set([...store.dirty,...Object.keys(changes)])]}))return false;window.hubChanged?.();return true;}
+const starred=k=>store.items["f:"+k]?.v??STARS.includes(k);
 const filters=document.getElementById("filters");
-function save(){localStorage.setItem("gh-favorites",JSON.stringify([...favorites]));}
-let mine=[];try{mine=JSON.parse(localStorage.getItem("gh-mine")||"[]")}catch{}
 const SHORTCUT="My shortcuts";
 // Same order as the list above, and then the id that only your own have.
 const sections=[SHORTCUT,...categories.slice(2)];
-const own=()=>mine.map(m=>[m.name,m.desc||where(m.url),m.icon||"",m.url,sections.includes(m.section)?m.section:SHORTCUT,m.id]);
+const mine=()=>Object.keys(store.items).filter(k=>k.startsWith("s:")&&store.items[k].v&&address(store.items[k].v.url)).sort().map(k=>({id:k.slice(2),...store.items[k].v}));
+const own=()=>mine().map(m=>[m.name,m.desc||where(m.url),m.icon||"",m.url,sections.includes(m.section)?m.section:SHORTCUT,m.id]);
 const key=a=>a[5]||a[0];
 function where(url){const u=new URL(url);return /^https?:$/.test(u.protocol)?u.hostname.replace(/^www\./,""):u.protocol+"//";}
 /** The address to open, or null when it is not one. */
@@ -160,23 +185,23 @@ function picture(a){const box=make("div","app-icon"),img=make("img");img.alt="";
  else if(/^https?:/.test(a[3])&&outside(a[3])){img.onerror=letter;img.onload=()=>{if(img.naturalWidth<=16)letter();};img.src="https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url="+encodeURIComponent(new URL(a[3]).origin);}
  else{letter();return box;}
  box.append(img);return box;}
-function card(a){const el=make("a","app"),k=key(a),on=favorites.has(k);el.href=a[3];
+function card(a){const el=make("a","app"),k=key(a),on=!!starred(k);el.href=a[3];
  // A new page for a website; another app opens by itself.
  if(/^https?:/.test(a[3])){el.target="_blank";el.rel="noopener";}
  const star=make("button","star"+(on?" on":""),on?"★":"☆");star.setAttribute("aria-label","Toggle "+a[0]+" favorite");
  const act=(b,f)=>b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();f();});
- act(star,()=>{on?favorites.delete(k):favorites.add(k);save();render();});
+ act(star,()=>put({["f:"+k]:!on}));
  el.append(picture(a),make("div","app-name",a[0]),make("div","app-desc",a[1]),star);
  if(a[5]){const b=make("button","edit","✎");b.setAttribute("aria-label","Change "+a[0]);act(b,()=>edit(a[5]));el.append(b);}
  return el;}
 const byId=id=>document.getElementById(id);let editing=null,picked=null;
 sections.forEach(n=>byId("fSection").append(new Option(n,n)));
 /** [section] is where the person pressed Add, or nothing for the general one. */
-function edit(id,section){editing=id;const m=mine.find(x=>x.id===id);picked=m&&m.icon?m:null;
+function edit(id,section){editing=id;const m=mine().find(x=>x.id===id);picked=m&&m.icon?m:null;
  byId("editorTitle").textContent=m?"Change this shortcut":section?"Add to "+section:"Add a shortcut";
  byId("fName").value=m?m.name:"";byId("fUrl").value=m?m.url:"";byId("fSection").value=m&&sections.includes(m.section)?m.section:section||SHORTCUT;
  byId("formError").textContent="";byId("deleteBtn").style.display=m?"":"none";byId("picker").style.display=m?"none":"";
- if(!m){const left=more.filter(a=>!mine.some(x=>x.url===a[3]));
+ if(!m){const left=more.filter(a=>!mine().some(x=>x.url===a[3]));
   // Those that belong in this section come first.
   const list=[...left.filter(a=>a[4]===section),...left.filter(a=>a[4]!==section)];
   byId("picks").replaceChildren(...list.map(a=>{const b=make("button","pick");b.type="button";b.setAttribute("aria-pressed","false");b.append(picture(a),make("span","",a[0]));
@@ -184,20 +209,22 @@ function edit(id,section){editing=id;const m=mine.find(x=>x.id===id);picked=m&&m
     for(const o of byId("picks").children)o.setAttribute("aria-pressed",o===b);};return b;}));byId("picks").scrollTop=0;}
  byId("editor").classList.add("show");}
 const shut=()=>byId("editor").classList.remove("show");
-function keep(next){try{localStorage.setItem("gh-mine",JSON.stringify(next));}catch{byId("formError").textContent="This device could not save it.";return false;}mine=next;shut();render();return true;}
+function keep(changes){if(!put(changes)){byId("formError").textContent="This device could not save it.";return;}shut();}
 byId("form").addEventListener("submit",e=>{e.preventDefault();const url=address(byId("fUrl").value);if(!url){byId("formError").textContent="That is not a web address. Try something like example.com.";return;}
+ // The table takes 8 KB for everything about one shortcut.
+ if(url.length>6000){byId("formError").textContent="That address is too long to keep.";return;}
  const name=byId("fName").value.trim()||where(url),section=byId("fSection").value;
  // Another address is another site: its picture and description go.
  const look=picked&&picked.url===url?{icon:picked.icon,desc:picked.desc}:{};
- keep(editing?mine.map(m=>m.id===editing?{id:m.id,name,url,section,...look}:m):[...mine,{id:"mine-"+Date.now()+"-"+Math.random().toString(36).slice(2,8),name,url,section,...look}]);});
+ keep({["s:"+(editing||"mine-"+Date.now()+"-"+Math.random().toString(36).slice(2,8))]:{name,url,section,...look}});});
 byId("cancelBtn").onclick=shut;byId("editor").onclick=e=>{if(e.target.id==="editor")shut();};
-byId("deleteBtn").onclick=()=>{const m=mine.find(x=>x.id===editing);if(m&&confirm("Delete “"+m.name+"”?")&&keep(mine.filter(x=>x!==m))){favorites.delete(m.id);save();render();}};
+byId("deleteBtn").onclick=()=>{const m=mine().find(x=>x.id===editing);if(m&&confirm("Delete “"+m.name+"”?"))keep({["s:"+m.id]:null,["f:"+m.id]:null});};
 document.addEventListener("keydown",e=>{if(e.key==="Escape")shut();});
 function render(){filters.innerHTML="";categories.forEach(c=>{const b=document.createElement("button");b.className="chip "+(category===c?"active":"");b.textContent=c;b.onclick=()=>{category=c;render();};filters.append(b);});
 const q=query.toLowerCase();const hit=a=>!q||a.slice(0,5).join(" ").toLowerCase().includes(q);
 const mineNow=own().filter(a=>a[4]===SHORTCUT&&hit(a)),both=[...apps,...own()];
-const matches=both.filter(a=>hit(a)&&(category==="All"&&a[4]!==SHORTCUT||category==="Favorites"&&favorites.has(key(a))||a[4]===category));
-const fav=both.filter(a=>favorites.has(key(a))&&hit(a));
+const matches=both.filter(a=>hit(a)&&(category==="All"&&a[4]!==SHORTCUT||category==="Favorites"&&starred(key(a))||a[4]===category));
+const fav=both.filter(a=>starred(key(a))&&hit(a));
 const adder=(name,section)=>{const b=make("button","app add");b.append(make("div","app-icon","+"),make("div","app-name",name),make("div","app-desc","Google app or website"));b.onclick=()=>edit(null,section);return b;};
 byId("mineSection").style.display=category==="All"?"block":"none";
 byId("mineCount").textContent=mineNow.length+(mineNow.length===1?" shortcut":" shortcuts");
@@ -218,4 +245,6 @@ document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentT
 render();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+<script src="vendor/supabase-js-2.121.0.js"></script>
+<script src="sync.js"></script>
 </body></html>
