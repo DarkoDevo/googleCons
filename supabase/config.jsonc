@@ -8,7 +8,8 @@
     "site_url": "https://darkodevo.github.io/googleCons/",
     "additional_redirect_urls": ["https://darkodevo.github.io/googleCons/"],
     "minimum_password_length": 8,
-    "enable_signup": true,
+    // Closed on 2026-12-31, once the owner had an account: the page is public.
+    "enable_signup": false,
     "email": { "enable_confirmations": true }
   }
 }
